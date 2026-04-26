@@ -247,9 +247,7 @@ int OpenRelTable::openRel(char relName[ATTR_SIZE]) {
     Attribute rec[RELCAT_NO_ATTRS];
     relBuf.getRecord(rec, i);
     
-    //my modification
-    RelCacheTable::recordToRelCatEntry(rec, &temp.relCatEntry);
-    printf("%s %d\n",temp.relCatEntry.relName,(temp.relCatEntry.numRecs)*1.0/(2048*0.1));
+    
     if (strcmp(rec[RELCAT_REL_NAME_INDEX].sVal, relName) == 0) {
 
       RelCacheTable::recordToRelCatEntry(rec, &temp.relCatEntry);
